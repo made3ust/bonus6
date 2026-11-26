@@ -1,0 +1,9 @@
+# prom: ALERTS
+{__name__="ALERTS", alertname="HighErrorRatio", alertstate="firing", job="payments", severity="page"}  1
+{__name__="ALERTS", alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+{__name__="ALERTS", alertname="CheckoutErrorBudgetFastBurn", alertstate="firing", job="shop", severity="page", slo="checkout-availability"}  1
+{__name__="ALERTS", alertname="TargetDown", alertstate="firing", instance="payments:8000", job="payments", severity="page"}  1
+TargetDown payments active []
+HighErrorRatio payments suppressed ['5af04b01864a705b']
+CheckoutErrorBudgetFastBurn shop suppressed ['5af04b01864a705b']
+CheckoutErrorBudgetSlowBurn shop suppressed ['5af04b01864a705b']

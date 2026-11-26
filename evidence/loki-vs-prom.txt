@@ -1,0 +1,40 @@
+== 5m to 17:20
+  {'service': 'shop'} 1091
+{job="payments"}  328.8
+{job="shop"}  1087
+== 5m to 17:40
+  {'service': 'shop'} 1635
+{job="payments"}  313.2
+{job="shop"}  1092
+== 5m to 17:55
+  {'service': 'shop'} 584
+{job="payments"}  346.2
+{job="shop"}  1168
+== 5m to 18:00
+  {'service': 'shop'} 540
+{job="payments"}  319.7
+{job="shop"}  1081
+== 5m to 18:05
+  {'service': 'shop'} 574
+{job="payments"}  347.8
+{job="shop"}  1149
+== 5m to 18:10
+  {'service': 'shop'} 565
+{job="payments"}  324.4
+{job="shop"}  1132
+== 5m to 18:15
+  {'service': 'shop'} 427
+{job="payments"}  224.9
+{job="shop"}  863.5
+== 5m to 18:20
+  {'service': 'shop'} 516
+{job="payments"}  301.4
+{job="shop"}  1034
+== 5m to 18:25
+  {'service': 'shop'} 531
+{job="payments"}  327.2
+{job="shop"}  1063
+== 5m to 18:30
+  {'service': 'shop'} 104
+{job="payments"}  44.44
+{job="shop"}  161.5

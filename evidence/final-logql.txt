@@ -1,0 +1,15 @@
+# sum by (reason) (count_over_time({service="shop"} | json | path="/api/checkout" and status=502 | label_format reason=`{{ if .upstream_error }}unreachable{{ else }}payment_500{{ end }}` [32m])) @18:30:13
+  {'reason': 'payment_500'} 65
+  {'reason': 'unreachable'} 17
+# sum by (card) (count_over_time({service="payments"} | json | status >= 500 [23m])) @18:20:30 (17:57:30-18:20:30)
+  (empty)
+# sum by (version) (count_over_time({service="payments"} | json | msg="currency KZT not supported by the new unionpay client" [23m])) @18:20:30
+  (empty)
+# after rollback 18:20:30-18:30:30
+  (empty)
+# avg duration of unreachable 502s
+  {} 3990.9764705882358
+502 lines 82
+first 2026-11-24T17:58:17.096+00:00 mastercard None <urlopen error [Errno -5] No address associated with hostname>
+unreachable 17 first 2026-11-24T17:58:17.096+00:00 last 2026-11-24T18:15:21.684+00:00 <urlopen error [Errno -5] No address associated with hostname>
+last 502 2026-11-24T18:20:15.078+00:00

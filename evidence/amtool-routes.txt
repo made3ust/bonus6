@@ -1,0 +1,6 @@
+== severity=page alertname=CheckoutErrorBudgetFastBurn job=shop
+pager
+== severity=ticket alertname=CheckoutErrorBudgetSlowBurn job=shop
+tickets
+== severity=page alertname=TargetDown job=payments
+pager

@@ -1,0 +1,37 @@
+# loki: {service="shop"} | json | path="/api/search" and duration_ms > 500 | line_format "{{.duration_ms}}ms q={{.query}}"
+09:47:52 1431.5ms q=lamp bag pen tea bag phone
+09:47:47 1177.0ms q=shoes kazakh pen phone chair book
+09:47:42 1253.1ms q=tea kazakh bag chair kazakh tea
+09:47:40 961.9ms q=bag bag lamp pen kazakh chair
+09:47:38 1164.8ms q=phone book kazakh tea pen lamp
+09:47:31 1341.8ms q=chair bag pen pen book laptop
+09:47:24 1445.4ms q=tea bag book pen lamp pen
+09:47:21 1344.7ms q=chair lamp lamp lamp lamp pen
+09:47:19 1045.1ms q=chair pen pen pen kazakh laptop
+09:47:15 1271.7ms q=lamp tea book phone tea pen
+09:47:09 1027.9ms q=shoes kazakh phone phone lamp kazakh
+09:47:04 1404.9ms q=bag book shoes pen kazakh book
+09:46:57 1138.5ms q=tea shoes laptop phone shoes tea
+09:46:52 1169.0ms q=laptop phone shoes chair bag tea
+09:46:46 1275.0ms q=tea bag chair bag laptop phone
+
+# loki: {service="shop"} | json | path="/api/search" and duration_ms <= 500 | line_format "{{.duration_ms}}ms q={{.query}}"
+09:47:56 45.3ms q=tea pen
+09:47:56 51.8ms q=book pen
+09:47:56 51.5ms q=shoes
+09:47:56 55.6ms q=kazakh
+09:47:55 35.5ms q=bag
+09:47:55 34.1ms q=tea
+09:47:55 46.0ms q=phone
+09:47:54 46.2ms q=shoes lamp
+
+# loki: sum by (long) (count_over_time({service="shop"} | json | path="/api/search" | label_format long=`{{ if gt (len .query) 20 }}yes{{ else }}no{{ end }}` [5m]))
+{long="no"}  last=691
+{long="yes"}  last=72
+
+# loki: avg by (long) (avg_over_time({service="shop"} | json | path="/api/search" | label_format long=`{{ if gt (len .query) 20 }}yes{{ else }}no{{ end }}` | unwrap duration_ms [5m]))
+{long="no"}  last=41.25
+{long="yes"}  last=1184
+
+# loki: sum by (long) (count_over_time({service="shop"} | json | path="/api/search" and duration_ms > 500 | label_format long=`{{ if gt (len .query) 20 }}yes{{ else }}no{{ end }}` [5m]))
+{long="yes"}  last=60

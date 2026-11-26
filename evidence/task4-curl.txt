@@ -1,0 +1,23 @@
+$ curl -si -X POST localhost:8000/api/checkout -H "X-Request-ID: lab-student-1" ... card=unionpay
+HTTP/1.1 502 BAD GATEWAY
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Tue, 24 Nov 2026 09:57:06 GMT
+Content-Type: application/json
+Content-Length: 44
+X-Request-ID: lab-student-1
+Connection: close
+
+{"error":"payment failed","order":"failed"}
+
+
+$ ... X-Request-ID: lab-student-2, card=visa
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Tue, 24 Nov 2026 09:57:06 GMT
+Content-Type: application/json
+Content-Length: 59
+X-Request-ID: lab-student-2
+Connection: close
+
+{"order":"accepted","payment":{"card":"visa","paid":2500}}
+

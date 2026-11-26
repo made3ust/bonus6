@@ -1,0 +1,24 @@
+## data extent
+samples 18:20:00 .. 18:45:45
+gap 18:30:30 -> 18:40:45
+## at 2026-11-24T18:13:00Z
+{}  168.5
+{}  2147
+## at 2026-11-24T18:20:20Z
+{}  185.5
+{}  2049
+## at 2026-11-24T18:30:00Z
+{}  158.2
+{}  1739
+## window 17:58:13-18:30:13 (32m) by status
+# prom: sum by (status) (increase(http_requests_total{job="shop",route="/api/checkout"}[32m]))
+{status="200"}  1569
+{status="502"}  158.4
+## payments restarts
+# prom: changes(process_start_time_seconds{job="payments"}[1h])
+{instance="payments:8000", job="payments"}  4
+# prom: process_start_time_seconds{job="payments"}
+{__name__="process_start_time_seconds", instance="payments:8000", job="payments"}  1.796e+09
+## checkout rate 1h before deploy
+# prom: sum(rate(http_requests_total{job="shop",route="/api/checkout"}[30m]))
+{}  1.119

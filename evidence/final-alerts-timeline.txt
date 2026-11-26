@@ -1,0 +1,35 @@
+== 17:58:00
+{alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+{__name__="slo:checkout_burn_rate:rate1h"}  11.7
+{__name__="slo:checkout_burn_rate:rate5m"}  0.6024
+== 18:05:00
+{alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+{__name__="slo:checkout_burn_rate:rate1h"}  13.38
+{__name__="slo:checkout_burn_rate:rate5m"}  20.53
+== 18:12:00
+{alertname="CheckoutErrorBudgetFastBurn", alertstate="firing", job="shop", severity="page", slo="checkout-availability"}  1
+{alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+{alertname="HighErrorRatio", alertstate="firing", job="payments", severity="page"}  1
+{__name__="slo:checkout_burn_rate:rate1h"}  15.99
+{__name__="slo:checkout_burn_rate:rate5m"}  18.46
+== 18:14:00
+{alertname="CheckoutErrorBudgetFastBurn", alertstate="firing", job="shop", severity="page", slo="checkout-availability"}  1
+{alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+{alertname="HighErrorRatio", alertstate="firing", job="payments", severity="page"}  1
+{alertname="TargetDown", alertstate="firing", instance="payments:8000", job="payments", severity="page"}  1
+{__name__="slo:checkout_burn_rate:rate1h"}  16.91
+{__name__="slo:checkout_burn_rate:rate5m"}  21.38
+== 18:20:00
+{alertname="CheckoutErrorBudgetFastBurn", alertstate="firing", job="shop", severity="page", slo="checkout-availability"}  1
+{alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+{alertname="HighErrorRatio", alertstate="firing", job="payments", severity="page"}  1
+{__name__="slo:checkout_burn_rate:rate1h"}  18.72
+{__name__="slo:checkout_burn_rate:rate5m"}  20.26
+== 18:25:00
+{alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+{__name__="slo:checkout_burn_rate:rate1h"}  17.28
+{__name__="slo:checkout_burn_rate:rate5m"}  1.84
+== 18:30:00
+{alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+{__name__="slo:checkout_burn_rate:rate1h"}  17.12
+{__name__="slo:checkout_burn_rate:rate5m"}  0

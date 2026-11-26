@@ -1,0 +1,2 @@
+2026-11-24T17:26:37.186226730Z /pager [FIRING] HighErrorRatio {'job': 'payments', 'severity': 'page'} :: payments: 10.43% of requests fail with 5xx (threshold 5 % for 5m)
+2026-11-24T17:31:23.706108135Z /tickets [FIRING] CheckoutErrorBudgetSlowBurn {'job': 'shop', 'severity': 'ticket', 'slo': 'checkout-availability'} :: Checkout burns its error budget 8.6x too fast (6h window, threshold 6x): budget gone in < 5 days

@@ -1,0 +1,2 @@
+2026-11-24T12:04:47Z leftover process of the first run ran 'docker compose up -d payments' (1.0.0 -> 1.0.0, no change) and was killed
+2026-11-24T12:29:43Z laptop hibernated (critical battery), woke 2026-11-24T17:00:18Z; AFTER window of run 2 discarded

@@ -1,0 +1,17 @@
+Tue Nov 24 18:06:32 UTC 2026
+# prom: {__name__=~"slo:checkout_burn_rate:.*"}
+{__name__="slo:checkout_burn_rate:rate5m"}  16.96
+{__name__="slo:checkout_burn_rate:rate30m"}  15.13
+{__name__="slo:checkout_burn_rate:rate1h"}  13.94
+{__name__="slo:checkout_burn_rate:rate6h"}  12.82
+# prom: {__name__=~"slo:checkout_error_ratio:.*"}
+{__name__="slo:checkout_error_ratio:rate5m"}  0.0885
+{__name__="slo:checkout_error_ratio:rate30m"}  0.07604
+{__name__="slo:checkout_error_ratio:rate1h"}  0.06999
+{__name__="slo:checkout_error_ratio:rate6h"}  0.06427
+# prom: ALERTS
+{__name__="ALERTS", alertname="HighErrorRatio", alertstate="firing", job="payments", severity="page"}  1
+{__name__="ALERTS", alertname="CheckoutErrorBudgetSlowBurn", alertstate="firing", job="shop", severity="ticket", slo="checkout-availability"}  1
+# prom: ALERTS_FOR_STATE
+{__name__="ALERTS_FOR_STATE", alertname="CheckoutErrorBudgetSlowBurn", job="shop", severity="ticket", slo="checkout-availability"}  1.796e+09
+{__name__="ALERTS_FOR_STATE", alertname="HighErrorRatio", job="payments", severity="page"}  1.796e+09

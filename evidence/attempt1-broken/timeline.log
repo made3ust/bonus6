@@ -1,0 +1,7 @@
+2026-11-24T09:41:55Z BEFORE window start (starter rules + starter alertmanager), payments 1.0.0
+2026-11-24T09:56:58Z DEPLOY payments 1.1.0 (task3-before)
+2026-11-24T11:14:12Z BEFORE window end; notifications=40 firing=30 resolved=10
+2026-11-24T11:14:18Z ROLLBACK payments 1.0.0 + final rules/alertmanager reloaded
+2026-11-24T11:14:41Z AFTER window start (final config), payments 1.0.0
+2026-11-24T11:29:44Z DEPLOY payments 1.1.0 (task2 + task3-after)
+2026-11-24T11:44:46Z AFTER window end (30 min); notifications=0 firing=0 resolved=0

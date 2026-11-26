@@ -1,0 +1,5 @@
+2026-11-24T18:06:16.866297814Z /pager [FIRING] HighErrorRatio {'job': 'payments', 'severity': 'page'} :: payments: 8.902% of requests fail with 5xx (threshold 5 % for 5m)
+2026-11-24T18:08:33.538996821Z /pager [FIRING] CheckoutErrorBudgetFastBurn {'job': 'shop', 'severity': 'page', 'slo': 'checkout-availability'} :: Checkout burns its error budget 14.7x too fast (1h window, threshold 14.4x): budget gone in < 2 days
+2026-11-24T18:14:23.623157787Z /pager [FIRING] TargetDown {'instance': 'payments:8000', 'job': 'payments', 'severity': 'page'} :: payments is down: Prometheus cannot scrape payments:8000 for 30s
+2026-11-24T18:19:23.603946867Z /pager [RESOLVED] TargetDown {'instance': 'payments:8000', 'job': 'payments', 'severity': 'page'} :: payments is down: Prometheus cannot scrape payments:8000 for 30s
+2026-11-24T18:23:33.481852879Z /pager [RESOLVED] CheckoutErrorBudgetFastBurn {'job': 'shop', 'severity': 'page', 'slo': 'checkout-availability'} :: Checkout burns its error budget 18.7x too fast (1h window, threshold 14.4x): budget gone in < 2 days

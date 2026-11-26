@@ -1,0 +1,11 @@
+# sum by (long) (count_over_time({service="shop"} | json | path="/api/search" | label_format long=`{{ if gt (len .query) 20 }}yes{{ else }}no{{ end }}` [5m]))
+{'long': 'no'} 249
+{'long': 'yes'} 17
+# sum by (long) (count_over_time({service="shop"} | json | path="/api/search" and duration_ms > 500 | label_format long=`{{ if gt (len .query) 20 }}yes{{ else }}no{{ end }}` [5m]))
+{'long': 'yes'} 17
+# min by (long) (min_over_time({service="shop"} | json | path="/api/search" | label_format long=`{{ if gt (len .query) 20 }}yes{{ else }}no{{ end }}` | unwrap duration_ms [5m]))
+{'long': 'no'} 20.9
+{'long': 'yes'} 1052.5
+# max by (long) (max_over_time({service="shop"} | json | path="/api/search" | label_format long=`{{ if gt (len .query) 20 }}yes{{ else }}no{{ end }}` | unwrap duration_ms [5m]))
+{'long': 'no'} 60.6
+{'long': 'yes'} 1426.3

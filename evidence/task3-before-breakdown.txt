@@ -1,0 +1,7 @@
+9 1.0.0 /api/search 500 FIRING
+5 1.0.0 /api/search 500 RESOLVED
+13 1.1.0 /api/checkout 502 FIRING
+13 1.1.0 /api/pay 500 FIRING
+11 1.1.0 /api/search 500 FIRING
+6 1.1.0 /api/search 500 RESOLVED
+total 57

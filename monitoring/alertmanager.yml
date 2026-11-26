@@ -1,0 +1,26 @@
+# Final routing for lab 14.
+route:
+  receiver: tickets                 # default: look at it during working hours
+  group_by: [alertname, job]        # one notification per problem and service, not per label combination
+  group_wait: 30s                   # wait a little so related alerts arrive in one message
+  group_interval: 5m                # new alerts in an existing group: at most every 5 minutes
+  repeat_interval: 12h              # an unresolved ticket is repeated twice a day, not every minute
+  routes:
+    - matchers: [severity="page"]
+      receiver: pager
+      repeat_interval: 1h           # a page that is still firing reminds once an hour
+
+receivers:
+  - name: pager
+    webhook_configs:
+      - url: http://webhook:8080/pager
+        send_resolved: true
+  - name: tickets
+    webhook_configs:
+      - url: http://webhook:8080/tickets
+        send_resolved: true
+
+inhibit_rules:
+  # payments is down -> the checkout/5xx alerts are symptoms of the same problem
+  - source_matchers: [alertname="TargetDown", job="payments"]
+    target_matchers: [alertname=~"CheckoutErrorBudget.*|HighErrorRatio"]

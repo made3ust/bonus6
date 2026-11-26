@@ -1,0 +1,10 @@
+$ docker compose down
+ Container shoplab-loki-1  Removed
+ Network shoplab_default  Removing
+ Network shoplab_default  Removed
+$ docker compose up -d
+ Container shoplab-loki-1  Started
+ Container shoplab-prometheus-1  Started
+ Container shoplab-alertmanager-1  Started
+$ curl localhost:3000/api/search?query=ShopLab
+{'uid': 'shoplab-red', 'title': 'ShopLab — RED', 'folderTitle': 'lab14'}

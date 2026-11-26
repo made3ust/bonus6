@@ -1,0 +1,13 @@
+shop lines 5806 checkouts 1742 failed 158
+130 payment_500 unionpay
+5 unreachable mastercard
+5 unreachable unionpay
+18 unreachable visa
+first 502 2026-11-24T17:58:17.096+00:00 mastercard <urlopen error [Errno -5] No address associated with hostname>
+first payment_500 2026-11-24T17:58:46.050+00:00 last 2026-11-24T18:20:16.980+00:00
+unreachable first 2026-11-24T17:58:17.096+00:00 last 2026-11-24T18:20:26.834+00:00
+unreachable avg ms 3990.7 errors: Counter({'<urlopen error [Errno -5] No address associated with hostname>': 17, '<urlopen error [Errno -2] Name or service not known>': 11})
+last 502 2026-11-24T18:20:26.834+00:00
+unreachable by minute: {'17:58': 1, '18:13': 9, '18:14': 12, '18:15': 5, '18:20': 1}
+checkouts by minute 18:12-18:17: {'18:12': 63, '18:13': 33, '18:14': 12, '18:15': 46, '18:16': 66}
+unreachable times: 17:58:17.096 | 18:13:20.991 .. 18:15:21.684 | 18:20:26.834

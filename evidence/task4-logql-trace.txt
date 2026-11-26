@@ -1,0 +1,13 @@
+# loki: {service=~"shop|payments"} |= "5a51aa80ff594551"
+09:57:08 {"ts": "2026-11-24T09:57:08.963+00:00", "level": "ERROR", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "5a51aa80ff594551", "method": "POST", "path": "/api/checkout", "status": 502, "duration_ms": 57.5, "card": "unionpay", "upstream_status": 500}
+09:57:08 {"ts": "2026-11-24T09:57:08.961+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "request", "request_id": "5a51aa80ff594551", "method": "POST", "path": "/api/pay", "status": 500, "duration_ms": 53.2, "card": "unionpay", "amount": 34327, "card_number": "1419011520585840"}
+09:57:08 {"ts": "2026-11-24T09:57:08.961+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "currency KZT not supported by the new unionpay client", "request_id": "5a51aa80ff594551"}
+
+# loki: {service=~"shop|payments"} |= "lab-student-1"
+09:57:06 {"ts": "2026-11-24T09:57:06.265+00:00", "level": "ERROR", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "lab-student-1", "method": "POST", "path": "/api/checkout", "status": 502, "duration_ms": 63.9, "card": "unionpay", "upstream_status": 500}
+09:57:06 {"ts": "2026-11-24T09:57:06.263+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "request", "request_id": "lab-student-1", "method": "POST", "path": "/api/pay", "status": 500, "duration_ms": 59.4, "card": "unionpay", "amount": 1000, "card_number": "4000000000000000"}
+09:57:06 {"ts": "2026-11-24T09:57:06.263+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "currency KZT not supported by the new unionpay client", "request_id": "lab-student-1"}
+
+# loki: {service=~"shop|payments"} |= "lab-student-2"
+09:57:06 {"ts": "2026-11-24T09:57:06.663+00:00", "level": "INFO", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "lab-student-2", "method": "POST", "path": "/api/checkout", "status": 200, "duration_ms": 59.7, "card": "visa"}
+09:57:06 {"ts": "2026-11-24T09:57:06.662+00:00", "level": "INFO", "service": "payments", "version": "1.1.0", "msg": "request", "request_id": "lab-student-2", "method": "POST", "path": "/api/pay", "status": 200, "duration_ms": 54.3, "card": "visa", "amount": 2500, "card_number": "4000000000000000"}
