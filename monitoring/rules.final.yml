@@ -12,7 +12,7 @@ groups:
         labels: { severity: page }
         annotations:
           summary: "{{ $labels.job }} is down: Prometheus cannot scrape {{ $labels.instance }} for 30s"
-          runbook_url: "https://github.com/YOUR_GITHUB_USER/lab14-incidents/blob/main/runbooks/target-down.md"
+          runbook_url: "https://github.com/made3ust/bonus6/blob/main/runbooks/target-down.md"
 
   # ---------------------------------------------------------------- checkout SLO: recording rules
   # error ratio = 5xx checkouts / all checkouts. "or vector(0)" keeps the ratio at 0
@@ -59,7 +59,7 @@ groups:
         labels: { severity: page, slo: checkout-availability, job: shop }
         annotations:
           summary: "Checkout burns its error budget {{ $value | printf \"%.1f\" }}x too fast (1h window, threshold 14.4x): budget gone in < 2 days"
-          runbook_url: "https://github.com/YOUR_GITHUB_USER/lab14-incidents/blob/main/runbooks/checkout-slo.md"
+          runbook_url: "https://github.com/made3ust/bonus6/blob/main/runbooks/checkout-slo.md"
 
       # 6x for 6h = 5 % of the budget in six hours -> a ticket for working hours
       - alert: CheckoutErrorBudgetSlowBurn
@@ -71,7 +71,7 @@ groups:
         labels: { severity: ticket, slo: checkout-availability, job: shop }
         annotations:
           summary: "Checkout burns its error budget {{ $value | printf \"%.1f\" }}x too fast (6h window, threshold 6x): budget gone in < 5 days"
-          runbook_url: "https://github.com/YOUR_GITHUB_USER/lab14-incidents/blob/main/runbooks/checkout-slo.md"
+          runbook_url: "https://github.com/made3ust/bonus6/blob/main/runbooks/checkout-slo.md"
 
   # ---------------------------------------------------------------- replaces ErrorsDetected (Task 3)
   - name: service-errors
@@ -89,4 +89,4 @@ groups:
         labels: { severity: page }
         annotations:
           summary: "{{ $labels.job }}: {{ $value | humanizePercentage }} of requests fail with 5xx (threshold 5 % for 5m)"
-          runbook_url: "https://github.com/YOUR_GITHUB_USER/lab14-incidents/blob/main/runbooks/high-error-ratio.md"
+          runbook_url: "https://github.com/made3ust/bonus6/blob/main/runbooks/high-error-ratio.md"
